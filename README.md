@@ -4,7 +4,7 @@ Tri dizajnové návrhy prezentačnej stránky pre spolok Komora študentov práv
 
 | Variant | Súbor | Pre koho |
 | --- | --- | --- |
-| **Pečať** (odporúčaný) | `pecat/index.html` | Inštitúcie, školy, partneri. Biela a červená z loga, vykanie. |
+| **Pečať** (odporúčaný) | `pecat/index.html` | Inštitúcie, školy, partneri. Ostré hrany, vykanie. Prepínač 5 farebných schém a hrán (ikona palety v hlavičke). |
 | **Paragraf** | `paragraf/index.html` | Stránka členená ako zákon (§, odseky, písmená), zlatá pečať z Facebooku. |
 | **Plagát** | `plagat/index.html` | Študenti. Celá červená, veľké písmo, tykanie. |
 
