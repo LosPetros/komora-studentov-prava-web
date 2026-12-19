@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Komora študentov práva</title>
+<meta name="claude:search" content="Návrh webovej stránky študentského spolku Komora študentov práva, variant Paragraf. Stránka je členená ako zákon na paragrafy, odseky a písmená, so zlatou pečaťou a pätkovým písmom. Obsahuje exkurzie do inštitúcií, workshopy, networking, ponuku pre školy a kontaktný formulár.">
+<meta name="description" content="Komora študentov práva organizuje exkurzie do inštitúcií, workshopy a networking pre študentov práva na Slovensku.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#F3F3EE,#15160F);--ink:light-dark(#1C1D18,#ECEBE1);--mute:light-dark(#57584F,#ABAA9B);
+  --line:light-dark(#D6D5CA,#30312A);--soft:light-dark(#E9E8E0,#1E1F17);
+  --gold:light-dark(#76642F,#CDB97E);--olive:#2B2F1F;--paper:#EFEDE2;
+  --ease:cubic-bezier(.23,1,.32,1);--serif:"Cormorant Garamond",Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:84px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+p{margin:0}
+h1,h2,h3,.num,.toc b,.ods>li::before{font-variant-numeric:lining-nums}
+h1,h2,h3{font-family:var(--serif);font-weight:600;text-wrap:balance;margin:0}
+h2{font-size:clamp(34px,3.6vw,48px);line-height:1.05;margin-bottom:20px}
+h3{font-size:26px;line-height:1.15}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1180px,100%);margin-inline:auto;padding-inline:max(16px,4vw)}
+
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:20px;height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--serif);font-weight:700;font-size:21px;line-height:1;margin-right:auto}
+.brand svg{width:40px;height:40px;flex:none}
+.nav{display:flex;gap:2px}
+.nav a{text-decoration:none;padding:10px 12px;font-size:15px;color:var(--mute);border-radius:8px;transition:color .15s ease}
+.nav a:hover,.nav a.on{color:var(--ink)}
+.nav a.on{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:6px;text-decoration-thickness:2px}
+.menu{display:none;width:48px;height:48px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:22px;cursor:pointer}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:8px;background:var(--ink);color:var(--bg);font-family:inherit;font-weight:600;font-size:16px;text-decoration:none;border:0;cursor:pointer;white-space:nowrap;transition:transform .16s var(--ease),opacity .2s ease}
+.btn:hover{opacity:.88}
+.btn:active{transform:scale(.97)}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.line:hover{background:var(--soft);opacity:1}
+
+@media(max-width:900px){
+  .menu{display:grid;place-items:center}
+  .nav{position:absolute;top:72px;left:0;right:0;flex-direction:column;padding:8px max(16px,4vw) 20px;background:var(--bg);border-bottom:1px solid var(--line);opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .18s ease,transform .22s var(--ease)}
+  .nav.open{opacity:1;transform:none;pointer-events:auto}
+  .nav a{font-size:18px;padding:14px 12px}
+  .bar>.btn{display:none}
+}
+
+/* title page */
+.title{text-align:center;padding-block:clamp(40px,6vw,80px) clamp(32px,4vw,56px);display:grid;justify-items:center}
+.title svg{width:clamp(150px,18vw,210px);margin-bottom:28px}
+.title .pre{font-size:15px;color:var(--mute);margin-bottom:10px}
+h1{font-size:clamp(48px,7.4vw,100px);line-height:.98;letter-spacing:-.01em;margin-bottom:24px}
+.title .lead{font-size:clamp(18px,1.6vw,21px);color:var(--mute);max-width:44ch;margin-bottom:32px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.title>*{animation:rise .9s var(--ease) both}
+.title>:nth-child(2){animation-delay:.25s}.title>:nth-child(3){animation-delay:.32s}.title>:nth-child(4){animation-delay:.39s}.title>:nth-child(5){animation-delay:.46s}
+
+/* seal */
+.seal{color:#fff;--disc:#9B8750}
+.title .disc{transform-box:view-box;transform-origin:50% 50%;animation:pop 1s var(--ease) both}
+.title .ring{transform-box:view-box;transform-origin:50% 50%;animation:turn 1.5s var(--ease) .15s both}
+.title .scales path{stroke-dasharray:1;animation:draw 1.4s var(--ease) .5s both}
+.title .scales circle{animation:fade .4s ease 1.3s both}
+.title .leaves use{animation:fade .5s ease both;animation-delay:calc(.55s + var(--i) * 60ms)}
+.title .stem{stroke-dasharray:1;animation:draw 1s var(--ease) .4s both}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+@keyframes turn{from{transform:rotate(-80deg);opacity:0}}
+@keyframes draw{from{stroke-dashoffset:1}}
+@keyframes fade{from{opacity:0}}
+@keyframes rise{from{transform:translateY(14px);opacity:0}}
+
+/* table of contents */
+.toc{border-top:1px solid var(--ink);border-bottom:1px solid var(--line);padding-block:28px 32px;margin-bottom:clamp(32px,5vw,72px)}
+.toc h2{font-size:24px;margin-bottom:12px}
+.toc ol{list-style:none;margin:0;padding:0;columns:2 320px;column-gap:56px}
+.toc a{display:flex;align-items:baseline;gap:10px;text-decoration:none;padding:9px 0;break-inside:avoid;transition:color .15s ease}
+.toc a b{font-family:var(--serif);font-size:20px;color:var(--gold);min-width:42px}
+.toc a span{flex:1;display:flex;gap:8px;align-items:baseline}
+.toc a span::after{content:"";flex:1;border-bottom:1.5px dotted var(--line);transform:translateY(-4px)}
+.toc a em{font-style:normal;color:var(--mute);font-size:15px}
+.toc a:hover span{color:var(--gold)}
+
+/* paragraphs */
+.par{display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(24px,5vw,72px);padding-block:clamp(40px,6vw,80px);border-top:1px solid var(--line)}
+.par>aside{position:sticky;top:104px;align-self:start}
+.num{font-family:var(--serif);font-weight:600;font-size:clamp(56px,6vw,84px);line-height:.9;color:var(--gold)}
+.par>aside small{display:block;margin-top:10px;color:var(--mute);font-size:14px}
+.body{max-width:720px;display:grid;gap:18px}
+.body>p{color:var(--mute)}
+.body>p.big{font-family:var(--serif);font-size:clamp(22px,2.2vw,27px);line-height:1.35;color:var(--ink)}
+@media(max-width:760px){.par{grid-template-columns:1fr;gap:8px}.par>aside{position:static}.num{font-size:52px}}
+
+.ods{list-style:none;margin:8px 0 0;padding:0;counter-reset:o;display:grid;gap:28px}
+.ods>li{counter-increment:o;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px}
+.ods>li::before{content:"(" counter(o) ")";font-family:var(--serif);font-size:22px;color:var(--gold);grid-row:span 3;line-height:1.2}
+.ods p{color:var(--mute)}
+.ods .slot{margin-top:12px;aspect-ratio:16/9}
+
+.pism{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+.pism li{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);font-size:18px}
+.pism li::before{content:attr(data-p) ")";font-family:var(--serif);font-style:italic;font-size:21px;color:var(--gold);min-width:20px;line-height:1.2}
+.small{font-size:14px;color:var(--mute)}
+@media(max-width:560px){.pism{grid-template-columns:1fr}}
+
+/* slots */
+.slot{position:relative;display:grid;place-items:center;border-radius:6px;background:var(--soft) center/cover no-repeat;cursor:pointer;overflow:hidden;color:var(--mute);text-align:center;font-size:14px;transition:transform .2s var(--ease)}
+.slot:active{transform:scale(.985)}
+.slot:has(input:focus-visible){outline:3px solid var(--gold);outline-offset:3px}
+.slot input{position:absolute;opacity:0;width:1px;height:1px}
+.slot span{display:grid;gap:6px;justify-items:center;padding:12px}
+.slot i{font-size:26px}
+.slot.has span{display:none}
+.wideslot{aspect-ratio:21/9}
+
+/* band */
+.band{background:var(--olive);color:var(--paper);margin-block:clamp(24px,4vw,48px)}
+.band .par{border:0;--gold:#D4C088}
+.band .body>p{color:#C9C7B6}
+.band .ods p{color:#C9C7B6}
+.band .ods b{font-size:19px}
+.band .btn{background:var(--paper);color:var(--olive);justify-self:start;margin-top:8px}
+.who{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.who li{padding:6px 14px;border:1px solid rgb(239 237 226 / .35);border-radius:999px;font-size:15px}
+
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start;max-width:none}
+form,.ok{display:grid;gap:20px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.f{display:grid;gap:8px;align-content:start}
+label{font-weight:600;font-size:15px}
+label small{font-weight:400;color:var(--mute)}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:transparent;border:0;border-bottom:1.5px solid var(--line);border-radius:0;padding:10px 2px;min-height:48px;width:100%;transition:border-color .15s ease}
+select{background:var(--bg)}
+textarea{min-height:120px;resize:vertical;border:1.5px solid var(--line);border-radius:6px;padding:12px}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none;border-color:var(--gold)}
+.err{display:none;color:light-dark(#A3271B,#FF8A7A);font-size:14px}
+input:user-invalid,textarea:user-invalid{border-color:light-dark(#A3271B,#FF8A7A)}
+input:user-invalid~.err,textarea:user-invalid~.err{display:block}
+form .btn{justify-self:start}
+.ok{justify-items:start;animation:rise .45s var(--ease) both;padding:28px;border:1.5px solid var(--line);border-radius:6px}
+.ok i{font-size:36px;color:var(--gold)}
+.ok p{color:var(--mute)}
+.side{display:grid;gap:20px;padding-left:clamp(0px,3vw,40px);border-left:1px solid var(--line)}
+.mail{font-family:var(--serif);font-size:clamp(24px,2.4vw,30px);font-weight:600;text-decoration:none;overflow-wrap:anywhere}
+.mail:hover{color:var(--gold)}
+.soc{list-style:none;margin:0;padding:0;display:grid}
+.soc a{display:flex;align-items:center;gap:12px;min-height:52px;text-decoration:none;font-weight:500;border-bottom:1px solid var(--line);transition:color .15s ease}
+.soc a:hover{color:var(--gold)}
+.soc i{font-size:22px}
+@media(max-width:820px){.contact{grid-template-columns:1fr}.side{border:0;padding:0}}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+
+footer{border-top:1px solid var(--ink);padding-block:28px 40px;font-size:15px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header id="hd">
+  <div class="wrap bar">
+    <a class="brand" href="#top"><svg class="seal" viewBox="0 0 200 200" aria-hidden="true"><use href="#seal"/></svg>Komora študentov práva</a>
+    <nav class="nav" id="nav" aria-label="Hlavné menu">
+      <a href="#p1">Kto sme</a>
+      <a href="#p2">Exkurzie</a>
+      <a href="#p3">Workshopy</a>
+      <a href="#p5">Spolupráca</a>
+      <a href="#p6">Kontakt</a>
+    </nav>
+    <a class="btn" href="#p6">Napíšte nám</a>
+    <button class="menu" id="menuBtn" aria-label="Otvoriť menu" aria-expanded="false" aria-controls="nav"><i class="ph ph-list"></i></button>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <section class="title">
+      <svg class="seal" viewBox="0 0 200 200" role="img" aria-label="Pečať Komory študentov práva">
+        <defs>
+    <path id="sT" d="M37,100 A63,63 0 0 1 163,100"/>
+    <path id="sB" d="M31,100 A69,69 0 0 0 169,100"/>
+    <g id="lf"><ellipse cx="8.5" cy="100" rx="2.1" ry="5.6" transform="rotate(-38 8.5 100)"/><ellipse cx="17.5" cy="100" rx="2.1" ry="5.6" transform="rotate(38 17.5 100)"/></g>
+        </defs>
+      <g id="seal">
+      <circle class="disc" cx="100" cy="100" r="100" fill="var(--disc,#B8112C)"/>
+      <path class="stem" pathLength="1" d="M56.5,175.3 A87,87 0 0 1 56.5,24.7 M143.5,175.3 A87,87 0 0 0 143.5,24.7" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <g class="leaves" fill="currentColor">
+        <use href="#lf" transform="rotate(-56 100 100)" style="--i:0"/><use href="#lf" transform="rotate(-42 100 100)" style="--i:1"/><use href="#lf" transform="rotate(-28 100 100)" style="--i:2"/><use href="#lf" transform="rotate(-14 100 100)" style="--i:3"/><use href="#lf" transform="rotate(0 100 100)" style="--i:4"/><use href="#lf" transform="rotate(14 100 100)" style="--i:5"/><use href="#lf" transform="rotate(28 100 100)" style="--i:6"/><use href="#lf" transform="rotate(42 100 100)" style="--i:7"/><use href="#lf" transform="rotate(56 100 100)" style="--i:8"/>
+        <g transform="matrix(-1 0 0 1 200 0)">
+          <use href="#lf" transform="rotate(-56 100 100)" style="--i:0"/><use href="#lf" transform="rotate(-42 100 100)" style="--i:1"/><use href="#lf" transform="rotate(-28 100 100)" style="--i:2"/><use href="#lf" transform="rotate(-14 100 100)" style="--i:3"/><use href="#lf" transform="rotate(0 100 100)" style="--i:4"/><use href="#lf" transform="rotate(14 100 100)" style="--i:5"/><use href="#lf" transform="rotate(28 100 100)" style="--i:6"/><use href="#lf" transform="rotate(42 100 100)" style="--i:7"/><use href="#lf" transform="rotate(56 100 100)" style="--i:8"/>
+        </g>
+      </g>
+      <circle cx="100" cy="100" r="76" fill="none" stroke="currentColor" stroke-width="2.4"/>
+      <circle cx="100" cy="100" r="47" fill="none" stroke="currentColor" stroke-width="2"/>
+      <g class="ring" fill="currentColor" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="15.5" letter-spacing="2.2">
+        <text><textPath href="#sT" startOffset="50%" text-anchor="middle">KOMORA ŠTUDENTOV</textPath></text>
+        <text letter-spacing="4"><textPath href="#sB" startOffset="50%" text-anchor="middle">PRÁVA</textPath></text>
+      </g>
+      <g class="scales" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path pathLength="1" d="M100,71 V126 M88,128 H112 M74,82 H126 M74,82 L66,102 M74,82 L82,102 M126,82 L118,102 M126,82 L134,102 M64,102 Q74,114 84,102 Z M116,102 Q126,114 136,102 Z"/>
+        <circle cx="100" cy="68" r="3"/>
+      </g>
+    </g>
+      </svg>
+      <p class="pre">Spolok študentov Právnickej fakulty UK v Bratislave</p>
+      <h1>Komora študentov práva</h1>
+      <p class="lead">Berieme študentov práva do inštitúcií, učíme ich to, čo na fakulte nestihnú, a spájame ich s praxou.</p>
+      <div class="ctas"><a class="btn" href="#p6">Napíšte nám</a><a class="btn line" href="#p2">Exkurzie</a></div>
+    </section>
+
+    <nav class="toc" aria-labelledby="toc-h">
+      <h2 id="toc-h">Obsah</h2>
+      <ol>
+        <li><a href="#p1"><b>§ 1</b><span>Kto sme</span></a></li>
+        <li><a href="#p2"><b>§ 2</b><span>Exkurzie do inštitúcií</span></a></li>
+        <li><a href="#p3"><b>§ 3</b><span>Workshopy</span></a></li>
+        <li><a href="#p4"><b>§ 4</b><span>Networking</span></a></li>
+        <li><a href="#p5"><b>§ 5</b><span>Spolupráca so školami</span></a></li>
+        <li><a href="#p6"><b>§ 6</b><span>Kontakt</span></a></li>
+      </ol>
+    </nav>
+
+    <section class="par" id="p1">
+      <aside><div class="num">§ 1</div><small>Kto sme</small></aside>
+      <div class="body">
+        <h2>Spolok študentov pre študentov</h2>
+        <p class="big">Spájame študentov práva na Slovensku cez akcie, exkurzie a networkingové podujatia.</p>
+        <p>Komora študentov práva je spolok študentov Právnickej fakulty Univerzity Komenského v Bratislave. Všetky akcie pripravujú študenti pre študentov.</p>
+        <label class="slot wideslot"><input type="file" accept="image/*" id="fTim"><span><i class="ph ph-camera"></i>Spoločná fotka tímu</span></label>
+      </div>
+    </section>
+
+    <section class="par" id="p2">
+      <aside><div class="num">§ 2</div><small>Exkurzie do inštitúcií</small></aside>
+      <div class="body">
+        <h2>Tam, kde vzniká právo</h2>
+        <p>Organizujeme návštevy inštitúcií, kam sa študent bežne nedostane. Na vlastné oči vidíte miesta, o ktorých sa učíte z ústavného práva.</p>
+        <ol class="ods">
+          <li><h3>Národná rada Slovenskej republiky</h3><p>Prehliadka parlamentu a rokovacej sály.</p><label class="slot"><input type="file" accept="image/*" id="fNr"><span><i class="ph ph-camera"></i>Fotka z NR SR</span></label></li>
+          <li><h3>Prezidentský palác</h3><p>Návšteva sídla hlavy štátu.</p><label class="slot"><input type="file" accept="image/*" id="fPal"><span><i class="ph ph-camera"></i>Fotka z paláca</span></label></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="par" id="p3">
+      <aside><div class="num">§ 3</div><small>Workshopy</small></aside>
+      <div class="body">
+        <h2>Čo sa na prednáškach nestihne</h2>
+        <p>Pripravujeme špecializované workshopy s ľuďmi z praxe. Témy vyberáme podľa toho, čo študentom v rozvrhu chýba.</p>
+        <p class="small">Ukážkové témy:</p>
+        <ul class="pism">
+          <li data-p="a">Písanie podaní a zmlúv</li>
+          <li data-p="b">Rétorika a vystupovanie</li>
+          <li data-p="c">Príprava na moot court</li>
+          <li data-p="d">Ako si nájsť prvú stáž</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="par" id="p4">
+      <aside><div class="num">§ 4</div><small>Networking</small></aside>
+      <div class="body">
+        <h2>Ľudia, ktorých stojí za to poznať</h2>
+        <p>Na neformálnych stretnutiach sa spoznáte so študentmi z iných fakúlt aj s advokátmi, sudcami a úradníkmi. Pri hľadaní stáže sa takéto kontakty hodia.</p>
+        <label class="slot wideslot"><input type="file" accept="image/*" id="fNet"><span><i class="ph ph-camera"></i>Fotka z networkingu</span></label>
+      </div>
+    </section>
+  </div>
+
+  <section class="band" id="p5">
+    <div class="wrap">
+      <div class="par">
+        <aside><div class="num">§ 5</div><small style="color:#C9C7B6">Spolupráca</small></aside>
+        <div class="body">
+          <h2>Workshop pre vašu školu alebo organizáciu</h2>
+          <p>Prídeme aj mimo fakulty. Ozvať sa nám môžu stredné školy, fakulty, krúžky aj inštitúcie.</p>
+          <ul class="who"><li>Stredné školy</li><li>Fakulty</li><li>Krúžky a spolky</li><li>Inštitúcie</li></ul>
+          <ol class="ods">
+            <li><b>Napíšte nám tému a termín.</b><p>Stačí pár viet o tom, pre koho workshop je.</p></li>
+            <li><b>Navrhneme program.</b><p>Pošleme obsah, dĺžku a lektorov na odsúhlasenie.</p></li>
+            <li><b>Prídeme a workshop vedieme.</b><p>U vás v triede, v aule alebo online.</p></li>
+          </ol>
+          <a class="btn" href="#p6">Napíšte nám</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="par" id="p6">
+      <aside><div class="num">§ 6</div><small>Kontakt</small></aside>
+      <div class="body" style="max-width:none">
+        <h2>Napíšte nám</h2>
+        <div class="contact">
+          <div>
+            <form id="form" novalidate>
+              <div class="row">
+                <div class="f"><label for="meno">Meno a priezvisko</label><input id="meno" name="meno" autocomplete="name" required><span class="err">Vyplňte meno.</span></div>
+                <div class="f"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" required><span class="err">Zadajte platný e-mail.</span></div>
+              </div>
+              <div class="row">
+                <div class="f"><label for="org">Organizácia <small>(nepovinné)</small></label><input id="org" name="org" autocomplete="organization"></div>
+                <div class="f"><label for="typ">Téma</label>
+                  <select id="typ" name="typ"><option>Workshop</option><option>Spolupráca</option><option>Exkurzia</option><option>Chcem sa pridať</option><option>Iné</option></select></div>
+              </div>
+              <div class="f"><label for="sprava">Správa</label><textarea id="sprava" name="sprava" required></textarea><span class="err">Napíšte nám pár slov.</span></div>
+              <button class="btn" type="submit">Odoslať správu</button>
+            </form>
+            <div class="ok" id="ok" tabindex="-1" hidden>
+              <i class="ph ph-check-circle" aria-hidden="true"></i>
+              <h3>Ďakujeme, <span id="okName"></span>.</h3>
+              <p>Toto je ukážka stránky, takže správa sa zatiaľ nikam neodoslala. Na ostrej verzii príde priamo do našej schránky.</p>
+              <button class="btn line" type="button" id="again">Napísať ďalšiu správu</button>
+            </div>
+          </div>
+          <aside class="side">
+            <div><a class="mail" href="mailto:info@komorastudentov.sk">info@komorastudentov.sk</a><p class="small">Navrhovaná adresa na vlastnej doméne.</p></div>
+            <ul class="soc">
+              <li><a href="https://www.instagram.com/" rel="noopener"><i class="ph ph-instagram-logo" aria-hidden="true"></i>Instagram</a></li>
+              <li><a href="https://www.facebook.com/" rel="noopener"><i class="ph ph-facebook-logo" aria-hidden="true"></i>Facebook</a></li>
+              <li><a href="https://www.linkedin.com/" rel="noopener"><i class="ph ph-linkedin-logo" aria-hidden="true"></i>LinkedIn</a></li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Komora študentov práva, spolok študentov Právnickej fakulty UK v Bratislave</span>
+    <span>© <span id="yr">2026</span></span>
+  </div>
+</footer>
+
+<script>
+{
+  const nav = document.getElementById('nav'), menuBtn = document.getElementById('menuBtn');
+  const setMenu = o => { nav.classList.toggle('open', o); menuBtn.setAttribute('aria-expanded', o); };
+  menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+  const links = [...nav.querySelectorAll('a')];
+  const secObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  document.querySelectorAll('.par[id], .band[id]').forEach(s => secObs.observe(s));
+
+  document.querySelectorAll('.slot input').forEach(inp => inp.addEventListener('change', () => {
+    const f = inp.files[0]; if (!f) return;
+    const s = inp.closest('.slot');
+    s.style.backgroundImage = `url("${URL.createObjectURL(f)}")`;
+    s.classList.add('has');
+  }));
+
+  const form = document.getElementById('form'), ok = document.getElementById('ok');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    document.getElementById('okName').textContent = form.meno.value.trim().split(/\s+/)[0];
+    form.hidden = true; ok.hidden = false; ok.focus();
+  });
+  document.getElementById('again').addEventListener('click', () => { form.reset(); ok.hidden = true; form.hidden = false; form.meno.focus(); });
+  document.getElementById('yr').textContent = new Date().getFullYear();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

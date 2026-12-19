@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Komora študentov práva</title>
+<meta name="claude:search" content="Návrh webovej stránky študentského spolku Komora študentov práva, variant Pečať. Biela stránka s červenou pečaťou, sekcie o exkurziách do inštitúcií, workshopoch, networkingu, ponuka pre školy a kontaktný formulár. Prezentačný web pre spolok, landing page.">
+<meta name="description" content="Komora študentov práva organizuje exkurzie do inštitúcií, workshopy a networking pre študentov práva na Slovensku.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#FAFAF9,#131417);--ink:light-dark(#15171C,#EEEEEB);--mute:light-dark(#545963,#A6AAB2);
+  --line:light-dark(#E2E2DE,#2C2E33);--soft:light-dark(#F0EFEC,#1C1E22);
+  --red:#B8112C;--redh:#9A0E25;--redt:light-dark(#B8112C,#FF7586);
+  --ease:cubic-bezier(.23,1,.32,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:84px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%}
+h1,h2,h3{text-wrap:balance}
+h2{font-size:clamp(30px,3.4vw,44px);line-height:1.08;letter-spacing:-.02em;font-weight:700;margin:0 0 16px}
+h3{font-size:22px;line-height:1.2;letter-spacing:-.01em;margin:0}
+p{margin:0}
+:focus-visible{outline:3px solid var(--redt);outline-offset:3px}
+.wrap{width:min(1240px,100%);margin-inline:auto;padding-inline:max(16px,4vw)}
+section{padding-block:clamp(56px,8vw,112px)}
+.intro{color:var(--mute);max-width:56ch;font-size:18px;margin-bottom:clamp(28px,4vw,48px)}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .2s ease}
+header.scrolled{border-color:var(--line)}
+.bar{display:flex;align-items:center;gap:20px;height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:700;font-size:16px;line-height:1.15;margin-right:auto}
+.brand svg{width:42px;height:42px;flex:none}
+.nav{display:flex;gap:2px}
+.nav a{text-decoration:none;padding:10px 13px;border-radius:999px;font-size:15px;color:var(--mute);transition:color .15s ease,background-color .15s ease}
+.nav a:hover{color:var(--ink);background:var(--soft)}
+.menu{display:none;width:48px;height:48px;border-radius:999px;border:0;background:var(--soft);color:var(--ink);font-size:22px;cursor:pointer}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;background:var(--red);color:#fff;font-family:inherit;font-weight:600;font-size:16px;text-decoration:none;border:0;cursor:pointer;white-space:nowrap;transition:transform .16s var(--ease),background-color .2s ease}
+.btn:hover{background:var(--redh)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.ghost:hover{background:var(--soft)}
+.btn.inv{background:#fff;color:var(--red)}
+.btn.inv:hover{background:#FFE8EC}
+
+@media(max-width:900px){
+  .menu{display:grid;place-items:center}
+  .nav{position:absolute;top:72px;left:0;right:0;flex-direction:column;padding:8px max(16px,4vw) 20px;background:var(--bg);border-bottom:1px solid var(--line);
+    opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .18s ease,transform .22s var(--ease)}
+  .nav.open{opacity:1;transform:none;pointer-events:auto}
+  .nav a{font-size:18px;padding:14px 12px}
+  .bar>.btn{display:none}
+}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(32px,5vw,72px);align-items:center;padding-block:clamp(40px,6vw,88px) clamp(56px,7vw,104px)}
+h1{font-size:clamp(40px,5.4vw,70px);line-height:1.02;letter-spacing:-.035em;font-weight:800;margin:0 0 24px}
+.lead{font-size:clamp(18px,1.5vw,21px);color:var(--mute);max-width:38ch;margin:0 0 32px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hero-seal svg{width:100%;max-width:440px;display:block;margin-inline:auto}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.hero-seal{order:-1}.hero-seal svg{max-width:168px;margin:0}}
+
+/* seal */
+.seal{color:#fff}
+.seal{--disc:var(--red)}
+.hero-seal .disc{transform-box:view-box;transform-origin:50% 50%;animation:pop 1s var(--ease) both}
+.hero-seal .ring{transform-box:view-box;transform-origin:50% 50%;animation:turn 1.5s var(--ease) .15s both}
+.hero-seal .scales path{stroke-dasharray:1;animation:draw 1.4s var(--ease) .5s both}
+.hero-seal .scales circle{animation:fade .4s ease 1.3s both}
+.hero-seal .leaves use{animation:fade .5s ease both;animation-delay:calc(.55s + var(--i) * 60ms)}
+.hero-seal .stem{stroke-dasharray:1;animation:draw 1s var(--ease) .4s both}
+.hero-txt>*{animation:rise .8s var(--ease) both}
+.hero-txt>:nth-child(2){animation-delay:.08s}
+.hero-txt>:nth-child(3){animation-delay:.16s}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+@keyframes turn{from{transform:rotate(-80deg);opacity:0}}
+@keyframes draw{from{stroke-dashoffset:1}}
+@keyframes fade{from{opacity:0}}
+@keyframes rise{from{transform:translateY(14px);opacity:0}}
+
+/* what we do */
+.bento{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px}
+.cell{border-radius:22px;padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;gap:12px}
+.cell>i{font-size:30px}
+.cell p{color:var(--mute);max-width:46ch}
+.c1{grid-row:span 2;background:var(--soft)}
+.c1 .slot{flex:1;min-height:240px;margin-bottom:12px;background-color:color-mix(in srgb,var(--ink) 6%,var(--soft))}
+.c2{background:var(--red);color:#fff}
+.c2 p{color:#FFE1E6}
+.c3{box-shadow:inset 0 0 0 1.5px var(--line)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;padding:0;list-style:none}
+.tags li{font-size:14px;padding:6px 12px;border-radius:999px;background:rgb(255 255 255 / .14)}
+@media(max-width:760px){.bento{grid-template-columns:1fr}.c1{grid-row:auto}}
+
+/* photo slots */
+.slot{position:relative;display:grid;place-items:center;border-radius:16px;background:var(--soft) center/cover no-repeat;cursor:pointer;overflow:hidden;color:var(--mute);text-align:center;font-size:14px;line-height:1.35;transition:transform .2s var(--ease)}
+.slot:active{transform:scale(.985)}
+.slot:has(input:focus-visible){outline:3px solid var(--redt);outline-offset:3px}
+.slot input{position:absolute;opacity:0;width:1px;height:1px}
+.slot span{display:grid;gap:6px;justify-items:center;padding:12px}
+.slot i{font-size:26px;transition:transform .2s var(--ease)}
+@media(hover:hover) and (pointer:fine){.slot:hover i{transform:translateY(-3px)}}
+.slot.has span{display:none}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.gal figure{margin:0;display:flex;flex-direction:column}
+.gal .slot{flex:1;min-height:190px}
+.gal .big{grid-column:span 2;grid-row:span 2}
+.gal .big .slot{min-height:420px}
+.gal .wide{grid-column:span 2}
+figcaption{font-size:15px;color:var(--mute);margin-top:10px}
+figcaption b{color:var(--ink);font-weight:600}
+.note{font-size:14px;color:var(--mute);margin-top:20px;display:flex;gap:8px;align-items:center}
+@media(max-width:820px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.gal .big .slot{min-height:280px}.gal .big{grid-row:auto}}
+@media(max-width:480px){.gal{grid-template-columns:1fr}.gal .big,.gal .wide{grid-column:auto}}
+
+/* schools band */
+.band{background:var(--red);color:#fff}
+.band .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
+.band p{color:#FFE1E6;max-width:46ch}
+.band .tags{margin:24px 0 32px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:4px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:56px 1fr;gap:4px 16px;padding:22px 0;border-top:1px solid rgb(255 255 255 / .25)}
+.steps li::before{content:counter(s);grid-row:span 2;font-size:40px;line-height:1;font-weight:300}
+.steps b{font-size:20px}
+@media(max-width:820px){.band .wrap{grid-template-columns:1fr}}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.about p+p{margin-top:16px}
+.about p{color:var(--mute);max-width:52ch}
+.about .slot{aspect-ratio:5/4}
+@media(max-width:820px){.about{grid-template-columns:1fr}}
+
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+form,.ok{background:var(--soft);border-radius:22px;padding:clamp(20px,3vw,36px);display:grid;gap:20px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.f{display:grid;gap:8px;align-content:start}
+label{font-weight:600;font-size:15px}
+label small{font-weight:400;color:var(--mute)}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;min-height:48px;width:100%;transition:border-color .15s ease,box-shadow .15s ease}
+textarea{min-height:140px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none;border-color:var(--redt);box-shadow:0 0 0 3px color-mix(in srgb,var(--redt) 22%,transparent)}
+.err{display:none;color:var(--redt);font-size:14px}
+input:user-invalid,textarea:user-invalid{border-color:var(--redt)}
+input:user-invalid~.err,textarea:user-invalid~.err{display:block}
+form .btn{justify-self:start}
+.ok{justify-items:start;animation:rise .45s var(--ease) both}
+.ok i{font-size:40px;color:var(--redt)}
+.ok p{color:var(--mute);max-width:46ch}
+.side{display:grid;gap:28px}
+.side p{color:var(--mute);font-size:15px}
+.mail{font-size:clamp(20px,2vw,24px);font-weight:700;text-decoration:none;overflow-wrap:anywhere}
+.mail:hover{color:var(--redt)}
+.soc{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.soc a{display:flex;align-items:center;gap:14px;min-height:52px;padding:0 16px;border-radius:14px;text-decoration:none;font-weight:600;box-shadow:inset 0 0 0 1.5px var(--line);transition:background-color .15s ease,transform .16s var(--ease)}
+.soc a:hover{background:var(--soft)}
+.soc a:active{transform:scale(.98)}
+.soc i{font-size:24px}
+.soc span{margin-left:auto;font-weight:400;color:var(--mute);font-size:14px}
+@media(max-width:820px){.contact{grid-template-columns:1fr}}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+
+footer{border-top:1px solid var(--line);padding-block:32px;font-size:15px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center}
+footer .brand{color:var(--ink)}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header id="hd">
+  <div class="wrap bar">
+    <a class="brand" href="#top"><svg class="seal" viewBox="0 0 200 200" aria-hidden="true"><use href="#seal"/></svg>Komora študentov<br>práva</a>
+    <nav class="nav" id="nav" aria-label="Hlavné menu">
+      <a href="#co-robime">Čo robíme</a>
+      <a href="#kde-sme-boli">Kde sme boli</a>
+      <a href="#pre-skoly">Pre školy</a>
+      <a href="#o-nas">O nás</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <a class="btn" href="#kontakt">Napíšte nám</a>
+    <button class="menu" id="menuBtn" aria-label="Otvoriť menu" aria-expanded="false" aria-controls="nav"><i class="ph ph-list"></i></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="wrap hero">
+    <div class="hero-txt">
+      <h1>Ukazujeme, ako štát funguje zvnútra.</h1>
+      <p class="lead">Exkurzie do inštitúcií, workshopy a stretnutia s praxou pre študentov práva z celého Slovenska.</p>
+      <div class="ctas">
+        <a class="btn" href="#kontakt">Napíšte nám</a>
+        <a class="btn ghost" href="#co-robime">Čo robíme</a>
+      </div>
+    </div>
+    <div class="hero-seal">
+      <svg class="seal" viewBox="0 0 200 200" role="img" aria-label="Pečať Komory študentov práva">
+        <defs>
+    <path id="sT" d="M37,100 A63,63 0 0 1 163,100"/>
+    <path id="sB" d="M31,100 A69,69 0 0 0 169,100"/>
+    <g id="lf"><ellipse cx="8.5" cy="100" rx="2.1" ry="5.6" transform="rotate(-38 8.5 100)"/><ellipse cx="17.5" cy="100" rx="2.1" ry="5.6" transform="rotate(38 17.5 100)"/></g>
+        </defs>
+      <g id="seal">
+      <circle class="disc" cx="100" cy="100" r="100" fill="var(--disc,#B8112C)"/>
+      <path class="stem" pathLength="1" d="M56.5,175.3 A87,87 0 0 1 56.5,24.7 M143.5,175.3 A87,87 0 0 0 143.5,24.7" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <g class="leaves" fill="currentColor">
+        <use href="#lf" transform="rotate(-56 100 100)" style="--i:0"/><use href="#lf" transform="rotate(-42 100 100)" style="--i:1"/><use href="#lf" transform="rotate(-28 100 100)" style="--i:2"/><use href="#lf" transform="rotate(-14 100 100)" style="--i:3"/><use href="#lf" transform="rotate(0 100 100)" style="--i:4"/><use href="#lf" transform="rotate(14 100 100)" style="--i:5"/><use href="#lf" transform="rotate(28 100 100)" style="--i:6"/><use href="#lf" transform="rotate(42 100 100)" style="--i:7"/><use href="#lf" transform="rotate(56 100 100)" style="--i:8"/>
+        <g transform="matrix(-1 0 0 1 200 0)">
+          <use href="#lf" transform="rotate(-56 100 100)" style="--i:0"/><use href="#lf" transform="rotate(-42 100 100)" style="--i:1"/><use href="#lf" transform="rotate(-28 100 100)" style="--i:2"/><use href="#lf" transform="rotate(-14 100 100)" style="--i:3"/><use href="#lf" transform="rotate(0 100 100)" style="--i:4"/><use href="#lf" transform="rotate(14 100 100)" style="--i:5"/><use href="#lf" transform="rotate(28 100 100)" style="--i:6"/><use href="#lf" transform="rotate(42 100 100)" style="--i:7"/><use href="#lf" transform="rotate(56 100 100)" style="--i:8"/>
+        </g>
+      </g>
+      <circle cx="100" cy="100" r="76" fill="none" stroke="currentColor" stroke-width="2.4"/>
+      <circle cx="100" cy="100" r="47" fill="none" stroke="currentColor" stroke-width="2"/>
+      <g class="ring" fill="currentColor" font-family="Schibsted Grotesk, system-ui, sans-serif" font-weight="700" font-size="13.5" letter-spacing="2.2">
+        <text><textPath href="#sT" startOffset="50%" text-anchor="middle">KOMORA ŠTUDENTOV</textPath></text>
+        <text letter-spacing="4"><textPath href="#sB" startOffset="50%" text-anchor="middle">PRÁVA</textPath></text>
+      </g>
+      <g class="scales" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path pathLength="1" d="M100,71 V126 M88,128 H112 M74,82 H126 M74,82 L66,102 M74,82 L82,102 M126,82 L118,102 M126,82 L134,102 M64,102 Q74,114 84,102 Z M116,102 Q126,114 136,102 Z"/>
+        <circle cx="100" cy="68" r="3"/>
+      </g>
+    </g>
+      </svg>
+    </div>
+  </section>
+
+  <section class="wrap" id="co-robime">
+    <h2>Čo pre študentov robíme</h2>
+    <p class="intro">Učebnica vysvetlí, ako má právo fungovať. My študentov berieme tam, kde ho ľudia naozaj tvoria a používajú.</p>
+    <div class="bento">
+      <article class="cell c1">
+        <label class="slot"><input type="file" accept="image/*" id="fExk"><span><i class="ph ph-camera"></i>Fotka z exkurzie</span></label>
+        <h3>Exkurzie do inštitúcií</h3>
+        <p>Národná rada SR, Prezidentský palác a ďalšie miesta, kam sa študent sám nedostane. Uvidíte, kde vzniká právo, ktoré sa učíte.</p>
+      </article>
+      <article class="cell c2">
+        <i class="ph ph-chalkboard-teacher" aria-hidden="true"></i>
+        <h3>Workshopy navyše</h3>
+        <p>Praktické zručnosti, na ktoré v rozvrhu nezostáva čas. Vedú ich ľudia z praxe.</p>
+        <ul class="tags" aria-label="Ukážkové témy workshopov">
+          <li>Písanie podaní</li><li>Rétorika</li><li>Príprava na moot court</li>
+        </ul>
+      </article>
+      <article class="cell c3">
+        <i class="ph ph-handshake" aria-hidden="true"></i>
+        <h3>Networking</h3>
+        <p>Stretnutia so študentmi z iných fakúlt aj s právnikmi z praxe. Kontakty, ktoré sa hodia pri hľadaní stáže.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap" id="kde-sme-boli">
+    <h2>Kde sme už boli</h2>
+    <div class="gal">
+      <figure class="big">
+        <label class="slot"><input type="file" accept="image/*" id="fNr"><span><i class="ph ph-camera"></i>Fotka z NR SR</span></label>
+        <figcaption><b>Národná rada SR.</b> Prehliadka parlamentu a rokovacej sály.</figcaption>
+      </figure>
+      <figure class="wide">
+        <label class="slot"><input type="file" accept="image/*" id="fPal"><span><i class="ph ph-camera"></i>Fotka z paláca</span></label>
+        <figcaption><b>Prezidentský palác.</b> Návšteva sídla hlavy štátu.</figcaption>
+      </figure>
+      <figure>
+        <label class="slot"><input type="file" accept="image/*" id="fWs"><span><i class="ph ph-camera"></i>Fotka z workshopu</span></label>
+        <figcaption>Workshop</figcaption>
+      </figure>
+      <figure>
+        <label class="slot"><input type="file" accept="image/*" id="fNet"><span><i class="ph ph-camera"></i>Fotka z akcie</span></label>
+        <figcaption>Networking</figcaption>
+      </figure>
+    </div>
+    <p class="note"><i class="ph ph-info" aria-hidden="true"></i>Ukážka: kliknite na rámik a vložte vlastnú fotku. Zobrazí sa len vo vašom prehliadači.</p>
+  </section>
+
+  <section class="band" id="pre-skoly">
+    <div class="wrap">
+      <div>
+        <h2>Workshop pre vašu školu alebo organizáciu</h2>
+        <p>Prídeme aj mimo fakulty. Pripravíme workshop pre študentov stredných škôl, fakúlt, krúžkov aj pre inštitúcie.</p>
+        <ul class="tags" aria-label="Pre koho">
+          <li>Stredné školy</li><li>Fakulty</li><li>Krúžky a spolky</li><li>Inštitúcie</li>
+        </ul>
+        <a class="btn inv" href="#kontakt">Napíšte nám</a>
+      </div>
+      <ol class="steps">
+        <li><b>Napíšte nám tému a termín</b><p>Stačí pár viet o tom, pre koho workshop je.</p></li>
+        <li><b>Navrhneme program</b><p>Pošleme obsah, dĺžku a lektorov na odsúhlasenie.</p></li>
+        <li><b>Prídeme a workshop vedieme</b><p>U vás v triede, v aule alebo online.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="wrap about" id="o-nas">
+    <div>
+      <h2>Kto sme</h2>
+      <p>Komora študentov práva je spolok študentov Právnickej fakulty Univerzity Komenského v Bratislave. Spájame študentov práva na Slovensku cez akcie, exkurzie a networkingové podujatia.</p>
+      <p>Všetko pripravujú študenti pre študentov. Ak chcete pomôcť s organizáciou alebo len prísť na najbližšiu akciu, ozvite sa.</p>
+    </div>
+    <label class="slot"><input type="file" accept="image/*" id="fTim"><span><i class="ph ph-camera"></i>Spoločná fotka tímu</span></label>
+  </section>
+
+  <section class="wrap" id="kontakt">
+    <h2>Napíšte nám</h2>
+    <p class="intro">Workshop, spolupráca, exkurzia alebo členstvo. Ozveme sa vám e-mailom.</p>
+    <div class="contact">
+      <div>
+        <form id="form" novalidate>
+          <div class="row">
+            <div class="f"><label for="meno">Meno a priezvisko</label><input id="meno" name="meno" autocomplete="name" required><span class="err">Vyplňte meno.</span></div>
+            <div class="f"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" required><span class="err">Zadajte platný e-mail.</span></div>
+          </div>
+          <div class="row">
+            <div class="f"><label for="org">Organizácia <small>(nepovinné)</small></label><input id="org" name="org" autocomplete="organization"></div>
+            <div class="f"><label for="typ">Téma</label>
+              <select id="typ" name="typ">
+                <option>Workshop</option>
+                <option>Spolupráca</option>
+                <option>Chcem sa pridať</option>
+                <option>Exkurzia</option>
+                <option>Iné</option>
+              </select></div>
+          </div>
+          <div class="f"><label for="sprava">Správa</label><textarea id="sprava" name="sprava" required></textarea><span class="err">Napíšte nám pár slov.</span></div>
+          <button class="btn" type="submit">Odoslať správu</button>
+        </form>
+        <div class="ok" id="ok" tabindex="-1" hidden>
+          <i class="ph ph-check-circle" aria-hidden="true"></i>
+          <h3>Ďakujeme, <span id="okName"></span>.</h3>
+          <p>Toto je ukážka stránky, takže správa sa zatiaľ nikam neodoslala. Na ostrej verzii príde priamo do našej schránky.</p>
+          <button class="btn ghost" type="button" id="again">Napísať ďalšiu správu</button>
+        </div>
+      </div>
+      <aside class="side">
+        <div>
+          <a class="mail" href="mailto:info@komorastudentov.sk">info@komorastudentov.sk</a>
+          <p>Navrhovaná adresa na vlastnej doméne.</p>
+        </div>
+        <ul class="soc">
+          <li><a href="https://www.instagram.com/" rel="noopener"><i class="ph ph-instagram-logo" aria-hidden="true"></i>Instagram<span>Akcie a fotky</span></a></li>
+          <li><a href="https://www.facebook.com/" rel="noopener"><i class="ph ph-facebook-logo" aria-hidden="true"></i>Facebook<span>Pozvánky</span></a></li>
+          <li><a href="https://www.linkedin.com/" rel="noopener"><i class="ph ph-linkedin-logo" aria-hidden="true"></i>LinkedIn<span>Pre partnerov</span></a></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top"><svg class="seal" viewBox="0 0 200 200" aria-hidden="true"><use href="#seal"/></svg>Komora študentov práva</a>
+    <span>Spolok študentov Právnickej fakulty UK v Bratislave</span>
+    <span>© <span id="yr">2026</span></span>
+  </div>
+</footer>
+
+<script>
+{
+  const nav = document.getElementById('nav'), menuBtn = document.getElementById('menuBtn');
+  const setMenu = o => { nav.classList.toggle('open', o); menuBtn.setAttribute('aria-expanded', o); };
+  menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+  const hd = document.getElementById('hd'), hero = document.querySelector('.hero');
+  const headerObs = new IntersectionObserver(([e]) => hd.classList.toggle('scrolled', e.intersectionRatio < 0.9), { threshold: [0, 0.9] });
+  headerObs.observe(hero);
+
+  document.querySelectorAll('.slot input').forEach(inp => inp.addEventListener('change', () => {
+    const f = inp.files[0]; if (!f) return;
+    const s = inp.closest('.slot');
+    s.style.backgroundImage = `url("${URL.createObjectURL(f)}")`;
+    s.classList.add('has');
+  }));
+
+  const form = document.getElementById('form'), ok = document.getElementById('ok');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    document.getElementById('okName').textContent = form.meno.value.trim().split(/\s+/)[0];
+    form.hidden = true; ok.hidden = false; ok.focus();
+  });
+  document.getElementById('again').addEventListener('click', () => { form.reset(); ok.hidden = true; form.hidden = false; form.meno.focus(); });
+  document.getElementById('yr').textContent = new Date().getFullYear();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

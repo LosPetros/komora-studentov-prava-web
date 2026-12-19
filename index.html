@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Návrhy webu Komory</title>
+<meta name="claude:search" content="Rozcestník troch návrhov webovej stránky pre Komoru študentov práva: Pečať, Paragraf a Plagát. Obsahuje náhľady variantov, cieľové publikum stránky a odporúčanie, ktorý variant zvoliť.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FAFAF9,#131417);--ink:light-dark(#15171C,#EEEEEB);--mute:light-dark(#545963,#A6AAB2);--line:light-dark(#E2E2DE,#2C2E33);--soft:light-dark(#F0EFEC,#1C1E22);--red:light-dark(#B8112C,#FF7586)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Schibsted Grotesk",system-ui,sans-serif}
+a{color:inherit}
+.wrap{width:min(1240px,100%);margin-inline:auto;padding:clamp(32px,6vw,80px) max(16px,4vw)}
+h1{font-size:clamp(36px,4.6vw,58px);line-height:1.04;letter-spacing:-.03em;margin:0 0 16px;max-width:18ch}
+h2{font-size:26px;letter-spacing:-.01em;margin:0 0 6px}
+p{margin:0;color:var(--mute);max-width:62ch}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:48px}
+.v{display:grid;gap:14px;text-decoration:none}
+.frame{aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line);position:relative}
+.frame iframe{border:0;width:1280px;height:1706px;transform:scale(var(--k,.3));transform-origin:0 0;pointer-events:none}
+.v:hover h2{color:var(--red)}
+.tag{display:inline-block;font-size:14px;font-weight:600;color:var(--red)}
+.aud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:64px;padding-top:40px;border-top:1px solid var(--line)}
+.aud h3{margin:0 0 6px;font-size:19px}
+.aud b{font-size:40px;font-weight:800;letter-spacing:-.03em;color:var(--red);display:block;line-height:1}
+@media(max-width:900px){.grid,.aud{grid-template-columns:1fr}.frame{aspect-ratio:4/3}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Tri návrhy webu pre Komoru študentov práva</h1>
+  <p>Všetky tri varianty majú rovnaký obsah: exkurzie, workshopy, networking, ponuku pre školy a kontaktný formulár. Líšia sa tónom a tým, koho oslovujú najviac.</p>
+
+  <div class="grid">
+    <a class="v" href="pecat/">
+      <div class="frame"><iframe src="pecat/" title="Náhľad variantu Pečať" loading="lazy" tabindex="-1" scrolling="no"></iframe></div>
+      <div><span class="tag">Odporúčaný</span><h2>Pečať</h2><p>Biela a červená z vášho loga. Pokojný, dôveryhodný, vykanie. Pre inštitúcie a školy.</p></div>
+    </a>
+    <a class="v" href="paragraf/">
+      <div class="frame"><iframe src="paragraf/" title="Náhľad variantu Paragraf" loading="lazy" tabindex="-1" scrolling="no"></iframe></div>
+      <div><h2>Paragraf</h2><p>Stránka členená ako zákon na paragrafy, odseky a písmená. Zlatá pečať z Facebooku. Najviac „právnický“.</p></div>
+    </a>
+    <a class="v" href="plagat/">
+      <div class="frame"><iframe src="plagat/" title="Náhľad variantu Plagát" loading="lazy" tabindex="-1" scrolling="no"></iframe></div>
+      <div><h2>Plagát</h2><p>Celá červená, veľké písmo, tykanie. Najviac zaujme študentov, menej sa hodí pre úrady.</p></div>
+    </a>
+  </div>
+
+  <section class="aud" aria-label="Pre koho je stránka">
+    <div><b>1.</b><h3>Inštitúcie a partneri</h3><p>Kancelária NR SR, Kancelária prezidenta, súdy, advokátske kancelárie. Rozhodujú, či vás pustia dnu. Hľadajú dôveryhodnosť a jasný kontakt.</p></div>
+    <div><b>2.</b><h3>Školy a organizácie</h3><p>Učitelia, vedenie škôl, krúžky. Chcú vedieť, čo ponúkate, pre koho a ako si workshop objednať.</p></div>
+    <div><b>3.</b><h3>Študenti</h3><p>Väčšinou prídu z Instagramu. Na webe si overia, že spolok je seriózny, a pridajú sa.</p></div>
+  </section>
+</main>
+<script>
+{
+  const fit = () => document.querySelectorAll('.frame').forEach(f => f.style.setProperty('--k', f.clientWidth / 1280));
+  const frameObs = new ResizeObserver(fit);
+  document.querySelectorAll('.frame').forEach(f => frameObs.observe(f));
+}
+</script>
+</body>
+</html>
