@@ -11,7 +11,7 @@
 | **Kancelária** | `kancelaria/index.html` | Ako web advokátskej kancelárie, čiernobiele portréty vedenia. |
 | **Výročná správa** | `sprava/index.html` | Stránka ako dokument s kapitolami, dá sa vytlačiť do PDF. |
 
-Šablóny 4 až 6 (Úrad, Kancelária, Výročná správa) navyše obsahujú: vedenie spolku, archív akcií, sekciu pre partnerov a médiá, právne údaje v pätičke (sídlo, IČO, stanovy), vetu o ochrane údajov pri formulári, vzorový text o ochrane osobných údajov, favicon a náhľad pri zdieľaní odkazu (`og.png`).
+Pečať a šablóny 4 až 6 (Úrad, Kancelária, Výročná správa) navyše obsahujú: vedenie spolku, archív akcií, sekciu pre partnerov a médiá, právne údaje v pätičke (sídlo, IČO, stanovy), vetu o ochrane údajov pri formulári, vzorový text o ochrane osobných údajov, favicon a náhľad pri zdieľaní odkazu (`og.png`).
 
 `index.html` v koreni je rozcestník s náhľadmi všetkých návrhov.
 
@@ -49,7 +49,7 @@ Keďže je to statický web, môže bežať zadarmo na **GitHub Pages**: Setting
 
 ## Slovenská typografia
 
-V šablónach 4 až 6 a v rozcestníku sú za jednopísmenovými predložkami a spojkami (v, s, z, k, a, o, u, i) nezalomiteľné medzery, aby nezostávali na konci riadka. Pri úprave textov ich dopĺňajte (`&nbsp;`).
+V Pečati, v šablónach 4 až 6 a v rozcestníku sú za jednopísmenovými predložkami a spojkami (v, s, z, k, a, o, u, i) nezalomiteľné medzery, aby nezostávali na konci riadka. Pri úprave textov ich dopĺňajte (`&nbsp;`).
 
 ## Technické poznámky
 
